@@ -1,7 +1,7 @@
 {
   "name": "verification-playbook",
   "displayName": "Verification Playbook",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Prove your tests work. Plant realistic bugs and measure how many your test suite catches, and build a verified safety net of characterization tests before changing legacy code. Works with any language and test runner.",
   "author": {
     "name": "Edwin Lobo",
