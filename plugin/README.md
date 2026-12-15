@@ -38,13 +38,13 @@ Original tests:              caught  0 of 15 planted bugs
 
 ## How it works
 
-Claude reads your code and proposes realistic bugs (off-by-one boundaries, flipped conditions, wrong constants, dropped guards). A small Python script, `scripts/mutation_runner.py`, applies each one as an exact text replacement, runs your test command, and restores the file before the next bug. Results come from real test runs, not from Claude's opinion.
+Claude reads your code and proposes realistic bugs (off-by-one boundaries, flipped conditions, wrong constants, dropped guards) in `.verification-playbook/mutants.json`. It then plants them one at a time as exact text edits, runs your own test command after each, and restores the file from a backup before the next bug. Results come from real test runs, not from Claude's opinion.
 
-- Your source files are restored after every bug. If a run is interrupted, the next run restores anything left behind.
+- Each file is backed up before the first bug and restored after every bug. If a run is interrupted, the next audit restores anything left behind from `.verification-playbook/backup/`.
 - Each planted bug costs one test run, so point it at the code you're about to change and use your narrowest test command.
 - Add `.verification-playbook/` to your `.gitignore`.
 
-Requires Python 3.10+ for the runner script.
+No extra dependencies: the plugin is instructions only and uses your project's own test runner.
 
 ## License
 

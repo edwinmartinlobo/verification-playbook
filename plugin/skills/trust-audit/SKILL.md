@@ -38,26 +38,34 @@ Rules for good mutants:
 - **Spread out.** Cover different functions and branches, weighted toward the logic that matters most.
 - **Behaviour-changing.** Skip changes that cannot alter behaviour (equivalent mutants).
 
-## 3. Run the bugs
+## 3. Run the bugs, one at a time
 
-```bash
-python3 "${CLAUDE_PLUGIN_ROOT}/scripts/mutation_runner.py" \
-  --mutants .verification-playbook/mutants.json \
-  --cmd "<the project's test command>" \
-  --root . \
-  --report-out .verification-playbook/trust-report.md \
-  --json-out .verification-playbook/results.json
-```
+Run every mutant yourself with your own tools. Never plant two bugs at once.
 
-The runner edits each file in place, runs the tests, and restores the file before the next mutant. If a run is interrupted, running the script again restores any file left modified. Check `git status` afterwards: the source files should be unchanged.
+**Before the first mutant, make the files recoverable:**
+
+- If a previous audit left files behind in `.verification-playbook/backup/`, copy each one back to its original path first, then empty that folder.
+- For each target file, copy it to `.verification-playbook/backup/<same relative path>`. If the project uses git, also note whether the file has uncommitted changes (`git status --short <file>`); never discard the user's own uncommitted work.
+
+**For each mutant, in order:**
+
+1. Confirm `original` appears exactly once in its file. If not, mark it `skipped` with the reason and move on.
+2. Apply it with an exact edit: replace `original` with `replacement` and change nothing else.
+3. Run the test command, with a timeout of about five minutes. Record the exit code.
+   - Exit code 0: the tests passed with the bug planted, so the bug was **missed**.
+   - Non-zero exit code or timeout: the tests noticed, so the bug was **caught**.
+4. Restore the file by copying it back from `.verification-playbook/backup/`, then confirm it matches the backup exactly (for example `cmp`). Do not continue until it does.
+5. Append one line to `.verification-playbook/results.md`: id, file, function, description, caught or missed, and the first failing test name if one was printed.
+
+When every mutant has run, confirm all target files match their backups, then delete `.verification-playbook/backup/`. If the project uses git, `git status` should show no changes to source files apart from any the user already had.
 
 ## 4. Report
 
-Show the user the report table, then explain it in plain words:
+Build the report from `.verification-playbook/results.md`: a table of every mutant (missed ones first) and a per-function summary (caught X of Y, verified or at risk). Save it as `.verification-playbook/trust-report.md`, show it to the user, then explain it in plain words:
 
 - **Headline:** "Your tests caught X of Y planted bugs."
 - **Each MISSED bug:** what the bug was, why no test noticed (no test reaches that branch, assertions too weak, mocks hide it), and whether it might be an equivalent mutant.
 - **Areas at risk:** the functions where bugs slipped through.
 - **Next step:** offer to write tests aimed at each missed bug (use the `safety-net` skill's strengthen step), then rerun this audit to show the new score.
 
-Do not edit the user's source code. Do not commit anything. Suggest adding `.verification-playbook/` to `.gitignore`.
+Do not edit the user's source code. Do not commit anything. Suggest adding `.verification-playbook/` to `.gitignore`. Report numbers only from the test runs you actually performed.
