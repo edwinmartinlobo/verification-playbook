@@ -16,6 +16,28 @@ Green tests aren't proof. Results from a live run on this repo's sample:
 
 Along the way Claude flagged 15 behaviours that look like real bugs without changing them, including "4.2" and "3.0" app versions parsing as older than "4.2.0" and "3.0.0", negative promo codes being accepted, and region lookups being case-sensitive. Claude's refactor passed the full safety net, and an intentional change to yen rounding was flagged by exactly the tests that pinned it. Results vary from run to run because Claude writes different tests and bugs each time, but every number comes from real test runs.
 
+### The pattern works in any stack
+
+```
+1. CAPTURE     pin what the system does today
+2. VERIFY      plant bugs -> do the tests catch them?
+3. STRENGTHEN  aim new tests at the bugs that got through
+4. CHANGE      refactor or ship behind the proven safety net
+```
+
+The notebook uses Python, but only `run_tests` is language-specific. Swap it for your runner:
+
+| Your stack | Swap `run_tests` for | Where to plant bugs |
+|---|---|---|
+| Java / Kotlin | `./gradlew test` | Business logic classes |
+| JavaScript / TypeScript | `npx jest` | Services and reducers |
+| iOS | `xcodebuild test` | View models |
+| Android UI | Robolectric / Espresso | Screen logic |
+| Mobile end to end | `maestro test flow.yaml` | Planted-bug app builds |
+| API | your contract or API suite | Handlers and serializers |
+
+It works on agent-written tests too, which is where it matters most: a green suite an AI wrote is only worth trusting once it has caught bugs you planted.
+
 ### How it works
 
 | Step | What happens | How it's checked |
