@@ -6,7 +6,15 @@ Recipes for trustworthy, Claude-assisted testing at each stage of development.
 
 Change legacy code without breaking it. Claude writes characterization tests that pin what the code does today, mutation testing proves those tests actually catch bugs, and then the code can be changed safely.
 
-Green tests aren't proof. In this repo's sample, the original suite passes but catches almost none of the bugs planted in the code. After the notebook runs, the safety net catches most of them, and the numbers come from real test runs, not from Claude's opinion.
+Green tests aren't proof. Results from a live run on this repo's sample:
+
+| Test suite | Planted bugs caught |
+|---|---|
+| Original tests (6, all green) | 0 of 15 |
+| + Claude's characterization tests (40) | 14 of 15 |
+| + tests aimed at the survivor | 15 of 15 |
+
+Along the way Claude flagged 15 behaviours that look like real bugs without changing them, including "4.2" and "3.0" app versions parsing as older than "4.2.0" and "3.0.0", negative promo codes being accepted, and region lookups being case-sensitive. Claude's refactor passed the full safety net, and an intentional change to yen rounding was flagged by exactly the tests that pinned it. Results vary from run to run because Claude writes different tests and bugs each time, but every number comes from real test runs.
 
 ### How it works
 
