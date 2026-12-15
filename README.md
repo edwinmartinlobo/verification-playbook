@@ -2,6 +2,16 @@
 
 Recipes for trustworthy, Claude-assisted testing at each stage of development.
 
+## Use it in Claude Code
+
+Install the plugin and run it on your own code, in any language:
+
+```
+/plugin install verification-playbook --marketplace edwinmartinlobo/verification-playbook
+```
+
+Then ask Claude "how good are my tests for `src/pricing`?" (`trust-audit`) or "make `checkout.py` safe to refactor" (`safety-net`). See [plugin/README.md](plugin/README.md).
+
 ## Recipe 1: Legacy code safety net with Claude
 
 Change legacy code without breaking it. Claude writes characterization tests that pin what the code does today, mutation testing proves those tests actually catch bugs, and then the code can be changed safely.
@@ -83,7 +93,8 @@ The sample is the shared checkout logic of a fictional mobile shopping app. It h
 | Recipe | Stage | Status |
 |---|---|---|
 | 1. Legacy code safety net | Build | Available |
-| 2. Verifying agent-driven mobile tests (Android emulator) | Release | In progress |
+| Claude Code plugin: `trust-audit`, `safety-net` | Build, Release | Available |
+| 2. Verifying agent-driven mobile tests | Release | Planned |
 | 3. Spec recovery, 4. Change impact, 5. Drift check | Plan, Review, Run | Planned |
 
 Recipe 2 applies the same planted-bug method to agent-driven mobile UI tests: when Claude drives an app on an emulator and reports a pass, did it actually check anything?

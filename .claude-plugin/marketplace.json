@@ -1,0 +1,17 @@
+{
+  "name": "verification-playbook",
+  "description": "Plugins for verifiable, Claude-assisted test automation",
+  "owner": {
+    "name": "Edwin Lobo",
+    "url": "https://github.com/edwinmartinlobo"
+  },
+  "plugins": [
+    {
+      "name": "verification-playbook",
+      "source": "./plugin",
+      "description": "Prove your tests work: plant realistic bugs, measure how many your tests catch, and build a verified safety net before changing legacy code.",
+      "category": "testing",
+      "tags": ["testing", "mutation-testing", "legacy-code"]
+    }
+  ]
+}

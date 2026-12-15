@@ -1,0 +1,14 @@
+{
+  "name": "verification-playbook",
+  "displayName": "Verification Playbook",
+  "version": "0.1.0",
+  "description": "Prove your tests work. Plant realistic bugs and measure how many your test suite catches, and build a verified safety net of characterization tests before changing legacy code. Works with any language and test runner.",
+  "author": {
+    "name": "Edwin Lobo",
+    "url": "https://github.com/edwinmartinlobo"
+  },
+  "homepage": "https://github.com/edwinmartinlobo/verification-playbook",
+  "repository": "https://github.com/edwinmartinlobo/verification-playbook",
+  "license": "MIT",
+  "keywords": ["testing", "mutation-testing", "characterization-tests", "legacy-code", "test-automation", "qa"]
+}
