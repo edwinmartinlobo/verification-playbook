@@ -98,8 +98,17 @@ def shipping(sub, region, express=False):
     return base
 
 
-def checkout_total(cart, region, locale, tier="bronze", promo=None, promo_source="manual",
-                   app_version="0.0.0", express=False, offline_items=None):
+def checkout_total(
+    cart,
+    region,
+    locale,
+    tier="bronze",
+    promo=None,
+    promo_source="manual",
+    app_version="0.0.0",
+    express=False,
+    offline_items=None,
+):
     items = cart
     if offline_items:
         items = merge_offline_cart(cart, offline_items)
